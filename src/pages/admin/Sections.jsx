@@ -6,7 +6,7 @@ import { Brand, PLATFORM_ICONS, PlatformIcon, TYPE_ICONS, TypeIcon } from '../..
 import { attempt, Check, DeleteButton, Field, formData, Sheet, Switch } from './ui'
 
 const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40)
-const ICON_NAMES = { followers: 'متابعين', likes: 'لايكات', views: 'مشاهدات', comments: 'تعليقات', shares: 'مشاركات', saves: 'حفظ', members: 'أعضاء', package: 'باقة', live: 'بث مباشر', play: 'تشغيل', reactions: 'تفاعل', verified: 'توثيق', star: 'عام' }
+const ICON_NAMES = { followers: 'متابعين', likes: 'لايكات', views: 'مشاهدات', comments: 'تعليقات', shares: 'مشاركات', saves: 'حفظ', members: 'أعضاء', coins: 'عملات', hours: 'ساعات', ads: 'إعلانات', package: 'باقة', live: 'بث مباشر', play: 'تشغيل', reactions: 'تفاعل', verified: 'توثيق', star: 'عام' }
 
 export default function Sections() {
   const { data, reload } = useStore()
@@ -23,7 +23,7 @@ export default function Sections() {
         <section key={p.id} className="card overflow-hidden">
           <div className="flex items-center gap-3 p-4"><PlatformIcon platform={p} size="size-11 rounded-xl" /><h2 className="flex-1 text-xl">{p.name_ar}</h2><Switch on={p.is_active} label={`إظهار ${p.name_ar}`} onChange={(v) => toggle('platforms', p, v)} /><button className="icon-btn" aria-label={`تعديل ${p.name_ar}`} onClick={() => setPlatform(p)}><Pencil className="size-5" /></button></div>
           <ul className="divide-y divide-line border-t border-line">
-            {p.types.map((t) => <li key={t.id} className="flex items-center gap-3 py-1 pe-4 ps-5"><TypeIcon name={t.icon} className="size-5 text-brand" /><span className="flex-1 font-medium">{t.name_ar} <span className="text-sm font-normal text-soft">({t.services.length} خدمة)</span></span><Switch on={t.is_active} label={`إظهار ${t.name_ar} ${p.name_ar}`} onChange={(v) => toggle('service_types', t, v)} /><button className="icon-btn" aria-label={`تعديل ${t.name_ar} ${p.name_ar}`} onClick={() => setType(t)}><Pencil className="size-5" /></button></li>)}
+            {p.types.map((t) => <li key={t.id} className="flex items-center gap-3 py-1 pe-4 ps-5"><TypeIcon name={t.icon} className="size-5 text-brand" /><span className="flex-1 font-medium">{t.name_ar} <span className="text-sm font-normal text-soft">({t.direct_whatsapp ? 'واتساب على طول' : `${t.services.length} خدمة`})</span></span><Switch on={t.is_active} label={`إظهار ${t.name_ar} ${p.name_ar}`} onChange={(v) => toggle('service_types', t, v)} /><button className="icon-btn" aria-label={`تعديل ${t.name_ar} ${p.name_ar}`} onClick={() => setType(t)}><Pencil className="size-5" /></button></li>)}
             <li className="p-2"><button className="flex min-h-11 w-full items-center gap-2 rounded-xl px-3 font-semibold text-brand-deep hover:bg-brand-mist" onClick={() => setType({ platform_id: p.id, sort_order: next(p.types) })}><Plus className="size-5" />ضيف قسم في {p.name_ar}</button></li>
           </ul>
         </section>
@@ -87,12 +87,13 @@ function TypeForm({ x, platform, onClose }) {
     const base = slugify(f.name_en) || icon
     let slug = base
     for (let i = 2; used.includes(slug); i++) slug = `${base}-${i}`
-    save({ name_ar: f.name_ar.trim(), name_en: f.name_en.trim(), icon, link_label_ar: f.link_label_ar.trim() || 'الرابط', link_label_en: f.link_label_en.trim() || 'Link', link_example: f.link_example.trim(), sort_order: Number(f.sort_order) || 0, is_active: !!f.is_active }, { platform_id: x.platform_id, slug })
+    save({ name_ar: f.name_ar.trim(), name_en: f.name_en.trim(), icon, link_label_ar: f.link_label_ar.trim() || 'الرابط', link_label_en: f.link_label_en.trim() || 'Link', link_example: f.link_example.trim(), sort_order: Number(f.sort_order) || 0, is_active: !!f.is_active, direct_whatsapp: !!f.direct_whatsapp }, { platform_id: x.platform_id, slug })
   }
   return <Sheet title={x.id ? `تعديل ${x.name_ar} ${platform.name_ar}` : `قسم جديد في ${platform.name_ar}`} onClose={onClose}><form onSubmit={submit} className="grid gap-4 sm:grid-cols-2">
     <Field label="اسم القسم" hint="مثال: تعليقات"><input name="name_ar" className="input" required maxLength={60} defaultValue={x.name_ar} /></Field>
     <Field label="الاسم بالإنجليزي (اختياري)"><input name="name_en" className="input" dir="ltr" maxLength={60} defaultValue={x.name_en} /></Field>
     <div className="sm:col-span-2"><IconPicker options={Object.keys(TYPE_ICONS)} value={icon} onChange={setIcon} label={(k) => ICON_NAMES[k]} render={(k) => <TypeIcon name={k} />} /></div>
+    <div className="sm:col-span-2"><Check name="direct_whatsapp" label="يفتح الواتساب على طول، من غير سعر ولا عدد" defaultChecked={x.direct_whatsapp} /></div>
     <Field label="العميل يحط رابط إيه؟" hint="مثال: رابط الفيديو"><input name="link_label_ar" className="input" maxLength={80} defaultValue={x.link_label_ar || 'الرابط'} /></Field>
     <Field label="نفس الجملة بالإنجليزي"><input name="link_label_en" className="input" dir="ltr" maxLength={80} defaultValue={x.link_label_en || 'Link'} /></Field>
     <Field label="مثال للرابط" className="sm:col-span-2"><input name="link_example" className="input" dir="ltr" maxLength={200} defaultValue={x.link_example} /></Field>

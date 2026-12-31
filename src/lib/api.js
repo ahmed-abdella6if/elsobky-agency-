@@ -95,7 +95,7 @@ export function buildTree({ platforms, types, services }, { all = false } = {}) 
     ...p,
     types: types.filter((t) => t.platform_id === p.id && on(t)).sort(bySort)
       .map((t) => ({ ...t, services: services.filter((s) => s.type_id === t.id && on(s)).sort(bySort) }))
-      .filter((t) => all || t.services.length),
+      .filter((t) => all || t.direct_whatsapp || t.services.length),
   })).filter((p) => all || p.types.length)
 }
 

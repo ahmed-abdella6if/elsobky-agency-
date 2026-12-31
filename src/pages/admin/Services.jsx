@@ -5,7 +5,7 @@ import { toast } from 'sonner'
 import { api, buildTree } from '../../lib/api'
 import { useStore } from '../../lib/store'
 import { PlatformIcon } from '../../components/Icons'
-import { Facts } from '../../components/Picker'
+import { num } from '../../lib/format'
 import { attempt, Check, Chip, DeleteButton, Field, formData, lines, Sheet, Switch } from './ui'
 
 export default function Services() {
@@ -17,6 +17,7 @@ export default function Services() {
   const [bulk, setBulk] = useState(false)
   const text = q.trim().toLowerCase()
   const groups = tree.filter((x) => p === 'all' || x.id === p).flatMap((pl) => pl.types.map((ty) => ({ pl, ty, list: ty.services.filter((s) => !text || `${ty.name_ar} ${pl.name_ar} ${s.name_ar} ${s.name_en}`.toLowerCase().includes(text)) }))).filter((g) => g.list.length || !text)
+  const priced = data.types.filter((t) => !t.direct_whatsapp)
   const save = async (id, patch, msg) => { const ok = await attempt(() => api.update('services', id, patch), msg); if (ok) await reload(); return ok }
   const add = (type_id) => setEdit({ type_id, sort_order: Math.max(0, ...data.services.filter((s) => s.type_id === type_id).map((s) => s.sort_order)) + 1 })
 
@@ -24,7 +25,7 @@ export default function Services() {
     <div className="flex flex-wrap items-center gap-3">
       <h1 className="me-auto text-3xl">الخدمات والأسعار</h1>
       <button className="btn btn-line" onClick={() => setBulk(true)}><Percent className="size-4" />تغيير بنسبة</button>
-      <button className="btn" disabled={!data.types.length} onClick={() => add((groups[0]?.ty || data.types[0]).id)}><Plus className="size-5" />خدمة جديدة</button>
+      <button className="btn" disabled={!priced.length} onClick={() => add((groups.find((g) => !g.ty.direct_whatsapp)?.ty || priced[0]).id)}><Plus className="size-5" />خدمة جديدة</button>
     </div>
     <p className="mt-1 text-soft">غيّر السعر في الخانة ودوس Enter، وهيتحدث على الموقع على طول. السعر لكل 1000.</p>
     <div className="mt-5 no-bar -mx-1 flex gap-2 overflow-x-auto p-1"><Chip on={p === 'all'} onClick={() => setP('all')}>الكل</Chip>{tree.map((x) => <Chip key={x.id} on={p === x.id} onClick={() => setP(x.id)}>{x.name_ar}{!x.is_active && ' (مخفية)'}</Chip>)}</div>
@@ -33,12 +34,12 @@ export default function Services() {
     {!groups.length && <p className="card mt-5 px-5 py-12 text-center text-soft">{text ? 'مفيش خدمة بالاسم ده.' : <>المنصة دي لسه مفيهاش أقسام. <Link className="link" to="/admin/sections">ضيف قسم الأول</Link>، زي متابعين أو لايكات.</>}</p>}
     {groups.map(({ pl, ty, list }) => (
       <section key={ty.id} className="card mt-5 overflow-hidden">
-        <div className="flex items-center gap-3 bg-brand-mist px-4 py-3"><PlatformIcon platform={pl} size="size-9 rounded-lg" icon="size-5" /><h2 className="flex-1 text-lg">{ty.name_ar} {pl.name_ar}{(!ty.is_active || !pl.is_active) && <span className="text-sm font-medium text-soft"> (القسم مخفي)</span>}</h2><button className="btn btn-line !min-h-11 !px-3" onClick={() => add(ty.id)}><Plus className="size-4" />ضيف هنا</button></div>
-        {!list.length && <p className="px-4 py-6 text-soft">القسم فاضي، ومش هيظهر للعملاء لحد ما تضيف خدمة.</p>}
+        <div className="flex items-center gap-3 bg-brand-mist px-4 py-3"><PlatformIcon platform={pl} size="size-9 rounded-lg" icon="size-5" /><h2 className="flex-1 text-lg">{ty.name_ar} {pl.name_ar}{(!ty.is_active || !pl.is_active) && <span className="text-sm font-medium text-soft"> (القسم مخفي)</span>}</h2>{!ty.direct_whatsapp && <button className="btn btn-line !min-h-11 !px-3" onClick={() => add(ty.id)}><Plus className="size-4" />ضيف هنا</button>}</div>
+        {ty.direct_whatsapp ? <p className="px-4 py-5 text-soft">بيفتح الواتساب على طول، فملوش سعر ولا عدد.</p> : !list.length && <p className="px-4 py-6 text-soft">القسم فاضي، ومش هيظهر للعملاء لحد ما تضيف خدمة.</p>}
         <ul className="divide-y divide-line">
-          {list.map((s) => (
+          {!ty.direct_whatsapp && list.map((s) => (
             <li key={s.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
-              <div className={`min-w-0 flex-1 basis-60 ${s.is_active ? '' : 'opacity-60'}`}><strong className="block leading-snug">{s.name_ar}{!s.is_active && ' (مخفية)'}</strong><Facts s={s} className="mt-1" /></div>
+              <div className={`min-w-0 flex-1 basis-60 ${s.is_active ? '' : 'opacity-60'}`}><strong className="block leading-snug">{s.name_ar}{!s.is_active && ' (مخفية)'}</strong><span className="hint">العدد من {num(s.min_qty)} لحد {num(s.max_qty)}</span></div>
               <PriceBox key={`${s.id}-${s.price}`} s={s} onSave={(price) => save(s.id, { price, old_price: Number(s.old_price) > price ? s.old_price : null })} />
               <div className="flex items-center"><Switch on={s.is_active} label={`إظهار ${s.name_ar}`} onChange={(v) => save(s.id, { is_active: v }, v ? 'الخدمة ظهرت للعملاء' : 'الخدمة اتخفت')} /><button className="icon-btn" aria-label={`نسخة من ${s.name_ar}`} title="اعمل نسخة" onClick={() => { const { id, updated_at, ...copy } = s; setEdit({ ...copy, name_ar: `${s.name_ar} (نسخة)` }) }}><Copy className="size-5" /></button><button className="icon-btn" aria-label={`تعديل ${s.name_ar}`} title="تعديل" onClick={() => setEdit(s)}><Pencil className="size-5" /></button></div>
             </li>
@@ -68,15 +69,12 @@ function ServiceForm({ s, tree, onClose }) {
   const { reload } = useStore()
   const [err, setErr] = useState('')
   const [busy, setBusy] = useState(false)
-  const [refill, setRefill] = useState(s.refill_days < 0 ? 'life' : s.refill_days ? 'days' : 'none')
-  const unit0 = !s.avg_minutes || s.avg_minutes % 60 ? 1 : s.avg_minutes % 1440 ? 60 : 1440
   async function submit(e) {
     const f = formData(e)
     const row = {
       type_id: Number(f.type_id), name_ar: f.name_ar.trim(), name_en: f.name_en.trim(), description_ar: f.description_ar.trim(), description_en: f.description_en.trim(),
       features_ar: lines(f.features_ar), features_en: lines(f.features_en), price: Math.round(Number(f.price) * 100) / 100, old_price: f.old_price ? Math.round(Number(f.old_price) * 100) / 100 : null,
-      min_qty: Number(f.min_qty), max_qty: Number(f.max_qty), avg_minutes: f.avg ? Math.round(Number(f.avg) * Number(f.unit)) || null : null,
-      refill_days: refill === 'life' ? -1 : refill === 'days' ? Number(f.days) : 0, speed: f.speed.trim(), sort_order: Number(f.sort_order) || 0,
+      min_qty: Number(f.min_qty), max_qty: Number(f.max_qty), sort_order: Number(f.sort_order) || 0,
       cancelable: !!f.cancelable, is_featured: !!f.is_featured, is_active: !!f.is_active,
     }
     if (!row.name_ar) return setErr('اكتب اسم الخدمة.')
@@ -93,16 +91,12 @@ function ServiceForm({ s, tree, onClose }) {
   return (
     <Sheet title={s.id ? 'تعديل الخدمة' : 'خدمة جديدة'} onClose={onClose}>
       <form onSubmit={submit} className="grid gap-4 sm:grid-cols-2">
-        <Field label="القسم" className="sm:col-span-2"><select name="type_id" className="input" defaultValue={s.type_id}>{tree.filter((p) => p.types.length).map((p) => <optgroup key={p.id} label={p.name_ar}>{p.types.map((t) => <option key={t.id} value={t.id}>{t.name_ar} {p.name_ar}</option>)}</optgroup>)}</select></Field>
-        <Field label="اسم الخدمة" className="sm:col-span-2" hint="من غير اسم المنصة، مثال: جودة عالية بضمان 30 يوم"><input name="name_ar" className="input" required maxLength={120} defaultValue={s.name_ar} /></Field>
+        <Field label="القسم" className="sm:col-span-2"><select name="type_id" className="input" defaultValue={s.type_id}>{tree.filter((p) => p.types.some((t) => !t.direct_whatsapp)).map((p) => <optgroup key={p.id} label={p.name_ar}>{p.types.filter((t) => !t.direct_whatsapp).map((t) => <option key={t.id} value={t.id}>{t.name_ar} {p.name_ar}</option>)}</optgroup>)}</select></Field>
+        <Field label="اسم الخدمة" className="sm:col-span-2" hint="من غير اسم المنصة، مثال: مصريين"><input name="name_ar" className="input" required maxLength={120} defaultValue={s.name_ar} /></Field>
         <Field label="السعر لكل 1000 (جنيه)"><input name="price" className="input" type="number" step="any" min="0.01" required inputMode="decimal" defaultValue={s.price} /></Field>
         <Field label="السعر قبل الخصم (اختياري)" hint="بيظهر مشطوب جنب السعر"><input name="old_price" className="input" type="number" step="any" min="0.01" inputMode="decimal" defaultValue={s.old_price ?? ''} /></Field>
         <Field label="أقل كمية"><input name="min_qty" className="input" type="number" min="1" max="2000000000" required defaultValue={s.min_qty ?? 100} /></Field>
         <Field label="أقصى كمية"><input name="max_qty" className="input" type="number" min="1" max="2000000000" required defaultValue={s.max_qty ?? 100000} /></Field>
-        <Field label="الضمان"><select className="input" value={refill} onChange={(e) => setRefill(e.target.value)}><option value="none">بدون ضمان</option><option value="days">عدد أيام</option><option value="life">مدى الحياة</option></select></Field>
-        {refill === 'days' ? <Field label="أيام الضمان"><input name="days" className="input" type="number" min="1" max="3650" required defaultValue={s.refill_days > 0 ? s.refill_days : 30} /></Field> : <span className="hidden sm:block" />}
-        <Field label="متوسط وقت التنفيذ (اختياري)"><span className="flex gap-2"><input name="avg" className="input" type="number" min="1" defaultValue={s.avg_minutes ? s.avg_minutes / unit0 : ''} /><select name="unit" className="input !w-32" aria-label="وحدة الوقت" defaultValue={unit0}><option value="1">دقيقة</option><option value="60">ساعة</option><option value="1440">يوم</option></select></span></Field>
-        <Field label="السرعة في اليوم (اختياري)"><input name="speed" className="input" dir="ltr" maxLength={40} placeholder="50K" defaultValue={s.speed} /></Field>
         <Field label="مميزات إضافية" className="sm:col-span-2" hint="كل ميزة في سطر، وبتظهر للعميل بعلامة صح"><textarea name="features_ar" className="input" defaultValue={(s.features_ar || []).join('\n')} /></Field>
         <Field label="وصف أو ملاحظات للعميل (اختياري)" className="sm:col-span-2"><textarea name="description_ar" className="input" maxLength={1500} defaultValue={s.description_ar} /></Field>
         <div className="sm:col-span-2"><Check name="is_active" label="ظاهرة للعملاء" defaultChecked={s.is_active ?? true} /><Check name="is_featured" label="اعرضها في الاختيارات السريعة" defaultChecked={s.is_featured} /><Check name="cancelable" label="ممكن تتلغي قبل التنفيذ" defaultChecked={s.cancelable} /></div>

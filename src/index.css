@@ -44,6 +44,17 @@
   .err { font-size: 14px; font-weight: 600; color: #b5121e; }
   .pick { display: flex; align-items: center; gap: 14px; width: 100%; text-align: start; background: #fff; border: 1px solid var(--color-line); border-radius: 16px; padding: 14px 16px; transition: border-color .15s, background .15s; }
   .pick:hover { border-color: var(--color-brand); background: #f7fbfd; }
+  /* أيقونات المنصات: مجسمة وبتلمع */
+  .app-ico { position: relative; display: grid; place-items: center; flex: none; overflow: hidden; isolation: isolate; box-shadow: inset 0 1px 1px #ffffff8c, inset 0 -3px 6px #00000038, 0 6px 14px -5px var(--glow); transition: transform .3s cubic-bezier(.3, 1.8, .5, 1); }
+  .app-ico::before { content: ''; position: absolute; inset: 0 0 48%; z-index: -1; background: linear-gradient(#ffffff61, #ffffff0a); border-radius: inherit; border-end-start-radius: 50% 30%; border-end-end-radius: 50% 30%; }
+  .app-ico::after { content: ''; position: absolute; inset-block: -30%; left: 0; width: 45%; background: linear-gradient(90deg, transparent, #ffffffb8, transparent); transform: translateX(-160%) rotate(18deg); pointer-events: none; }
+  .app-ico .glyph { display: grid; filter: drop-shadow(0 2px 2px #00000040); transition: transform .3s cubic-bezier(.3, 1.8, .5, 1); }
+  .app-ico .tk-a { transform: translate(-1px, -.8px); } .app-ico .tk-b { transform: translate(1px, .8px); }
+  .app-ico.live { animation: ico-hop 5s calc(var(--i) * .35s + .6s) infinite; }
+  .app-ico.live::after { animation: ico-shine 5s calc(var(--i) * .35s + .6s) infinite; }
+  .pick:hover .app-ico { transform: rotate(-7deg) scale(1.1); } .pick:hover .app-ico .glyph { transform: scale(1.12) rotate(7deg); }
+  .pick:hover .app-ico::after { animation: ico-shine-once .7s ease-out; }
+  .pick:active .app-ico { transform: scale(.92); }
   .link { color: var(--color-brand-deep); text-decoration: underline; text-underline-offset: 3px; }
   .step-in { animation: step-in .25s ease-out; }
   .hero { background: linear-gradient(200deg, #3692c0, #1f6c94 55%, #1b5a7d); position: relative; overflow: clip; }
@@ -53,4 +64,8 @@
   dialog.sheet { margin: auto; width: min(680px, calc(100vw - 24px)); max-height: min(92dvh, 900px); border-radius: 20px; background: var(--color-paper); color: var(--color-ink); padding: 0; }
   dialog.sheet::backdrop { background: #10202acc; }
 }
+/* scale وrotate منفصلين عن transform عشان حركة الماوس تشتغل معاهم */
+@keyframes ico-hop { 0%, 16%, 100% { translate: 0 0; scale: 1; rotate: 0deg; } 4% { translate: 0 -6px; scale: 1.06; rotate: -5deg; } 8% { translate: 0 0; scale: 1.06 .94; rotate: 3deg; } 12% { translate: 0 -2px; scale: 1; rotate: 0deg; } }
+@keyframes ico-shine { 0% { transform: translateX(-160%) rotate(18deg); } 18%, 100% { transform: translateX(330%) rotate(18deg); } }
+@keyframes ico-shine-once { from { transform: translateX(-160%) rotate(18deg); } to { transform: translateX(330%) rotate(18deg); } }
 @keyframes step-in { from { opacity: 0; transform: translateY(8px); } }

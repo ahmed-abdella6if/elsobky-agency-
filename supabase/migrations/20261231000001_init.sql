@@ -151,7 +151,7 @@ declare
   v_hash text := md5(coalesce(h ->> 'cf-connecting-ip', h ->> 'x-forwarded-for', 'unknown'));
 begin
   select sv.id, sv.price, sv.min_qty, sv.max_qty,
-         ty.name_ar || ' ' || pl.name_ar || ': ' || sv.name_ar as full_name
+         ty.name_ar || ' ' || pl.name_ar || case when sv.name_ar = ty.name_ar then '' else ': ' || sv.name_ar end as full_name
     into s
     from public.services sv
     join public.service_types ty on ty.id = sv.type_id

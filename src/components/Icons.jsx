@@ -1,4 +1,4 @@
-import { BadgeCheck, Bookmark, Eye, Globe, Heart, MessageCircle, Package, Play, Radio, Share2, Star, ThumbsUp, UserPlus, Users } from 'lucide-react'
+import { BadgeCheck, Bookmark, Clock, Coins, Eye, Globe, Heart, Megaphone, MessageCircle, Package, Play, Radio, Share2, Star, ThumbsUp, UserPlus, Users } from 'lucide-react'
 import { DRAGON, FLAME, VIEWBOX } from './logoPaths'
 
 const f = { fill: 'none', stroke: 'currentColor', strokeWidth: 2 }
@@ -18,13 +18,33 @@ export function Brand({ name, className = 'size-5' }) {
   if (!BRANDS[name]) return <Globe className={className} aria-hidden="true" />
   return <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">{BRANDS[name]}</svg>
 }
-export function PlatformIcon({ platform, size = 'size-12 rounded-xl', icon = 'size-6' }) {
-  const [r, g, b] = [1, 3, 5].map((i) => parseInt(platform.color.slice(i, i + 2), 16))
+// إنستجرام ليها تدرج ألوانها الأصلي طول ما لونها متغيرش من الداشبورد، والباقي تدرجه بيطلع من لون المنصة
+const INSTA_COLOR = '#c62f72'
+const INSTA = 'radial-gradient(circle at 28% 108%, #fdf497 0 6%, #fd8d32 26%, #fd3f58 48%, #c32aa3 70%, #5b51d8 100%)'
+function skin({ icon, color }) {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(color.slice(i, i + 2), 16))
   const light = (r * 299 + g * 587 + b * 114) / 1000 > 165
-  return <span className={`grid flex-none place-items-center ${size}`} style={{ background: platform.color, color: light ? '#17130a' : '#fff' }}><Brand name={platform.icon} className={icon} /></span>
+  return {
+    '--glow': color,
+    color: light ? '#17130a' : '#fff',
+    background: icon === 'instagram' && color.toLowerCase() === INSTA_COLOR ? INSTA : `linear-gradient(150deg, color-mix(in srgb, ${color} 72%, #fff), ${color} 48%, color-mix(in srgb, ${color} 80%, #000))`,
+  }
+}
+const TikTok = ({ className }) => (
+  <svg viewBox="0 0 24 24" className={`${className} overflow-visible`} aria-hidden="true">
+    <g className="tk-a" fill="#25f4ee">{BRANDS.tiktok}</g><g className="tk-b" fill="#fe2c55">{BRANDS.tiktok}</g><g fill="#fff">{BRANDS.tiktok}</g>
+  </svg>
+)
+/** live: بتلمع وبتنط لوحدها كل شوية، وorder بيخليهم ورا بعض */
+export function PlatformIcon({ platform, size = 'size-12 rounded-xl', icon = 'size-6', live, order = 0, children }) {
+  return (
+    <span className={`app-ico ${live ? 'live' : ''} ${size}`} style={{ ...skin(platform), '--i': order }}>
+      <span className="glyph">{children || (platform.icon === 'tiktok' ? <TikTok className={icon} /> : <Brand name={platform.icon} className={icon} />)}</span>
+    </span>
+  )
 }
 
-export const TYPE_ICONS = { followers: Users, likes: Heart, views: Eye, comments: MessageCircle, shares: Share2, saves: Bookmark, members: UserPlus, package: Package, live: Radio, play: Play, reactions: ThumbsUp, verified: BadgeCheck, star: Star }
+export const TYPE_ICONS = { followers: Users, likes: Heart, views: Eye, comments: MessageCircle, shares: Share2, saves: Bookmark, members: UserPlus, coins: Coins, hours: Clock, ads: Megaphone, package: Package, live: Radio, play: Play, reactions: ThumbsUp, verified: BadgeCheck, star: Star }
 export function TypeIcon({ name, className = 'size-6' }) {
   const I = TYPE_ICONS[name] || Star
   return <I className={className} aria-hidden="true" />

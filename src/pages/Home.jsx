@@ -2,10 +2,11 @@ import { useMemo } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { ChevronDown } from 'lucide-react'
 import { buildTree } from '../lib/api'
+import { serviceLabel } from '../lib/format'
 import { usePage, useStore } from '../lib/store'
 import { Mark, PlatformIcon, WhatsApp } from '../components/Icons'
 import { Footer, Header, useContact, WhatsAppFloat } from '../components/Layout'
-import Picker, { Facts, Price } from '../components/Picker'
+import Picker, { Price } from '../components/Picker'
 
 export default function Home() {
   const { t, tr, lang, data, error, reload } = useStore()
@@ -15,6 +16,8 @@ export default function Home() {
   const tree = useMemo(() => (data ? buildTree(data) : null), [data])
   const featured = useMemo(() => (tree || []).flatMap((p) => p.types.flatMap((ty) => ty.services.filter((x) => x.is_featured).map((x) => ({ p, ty, x })))), [tree])
   const note = tr(s, 'announcement')
+  const type = tree?.find((p) => p.id === params.get('p'))?.types.find((x) => x.slug === params.get('t'))
+  const inDetails = params.has('s') || type?.services.length === 1
 
   return <>
     {note && <p className="bg-ink px-4 py-2 text-center font-medium text-white">{note}</p>}
@@ -44,7 +47,7 @@ export default function Home() {
           {featured.map(({ p, ty, x }) => (
             <Link key={x.id} to={`/?p=${p.id}&t=${ty.slug}&s=${x.id}`} onClick={() => setTimeout(() => document.getElementById('order')?.scrollIntoView(), 30)} className="flex items-center gap-4 px-2 py-4 hover:bg-paper">
               <PlatformIcon platform={p} size="size-11 rounded-xl" />
-              <span className="min-w-0 flex-1"><strong className="block leading-snug">{lang === 'ar' ? `${ty.name_ar} ${p.name_ar}: ${x.name_ar}` : `${tr(p, 'name')} ${tr(ty, 'name')}: ${tr(x, 'name')}`}</strong><Facts s={x} className="mt-1" /></span>
+              <span className="min-w-0 flex-1"><strong className="block leading-snug">{serviceLabel(ty, x, lang)}</strong><span className="hint">{tr(p, 'name')}</span></span>
               <Price s={x} />
             </Link>
           ))}
@@ -56,7 +59,7 @@ export default function Home() {
       <div className="wrap">
         <h2 className="text-3xl">{t('إزاي تطلب', 'How it works')}</h2>
         <ol className="mt-8 grid gap-8 md:grid-cols-3">
-          {[[t('اختار', 'Choose'), t('المنصة، وبعدها نوع الخدمة، وبعدها اللي يناسب ميزانيتك.', 'Your platform, then the type, then the option that fits your budget.')], [t('حط الرابط والكمية', 'Add link and quantity'), t('السعر بيتحسب قدامك قبل ما تبعت أي حاجة.', 'The price is calculated before you send anything.')], [t('ابعت على الواتساب', 'Send on WhatsApp'), t('الرسالة مكتوبة جاهزة. ابعتها ونكمل معاك الدفع والتنفيذ.', 'The message is written for you. Send it and we arrange payment and delivery.')]].map(([a, b], i) => (
+          {[[t('اختار', 'Choose'), t('المنصة، وبعدها الخدمة اللي انت عايزها.', 'Your platform, then the service you want.')], [t('حط الرابط والعدد', 'Add link and number'), t('السعر بيتحسب قدامك قبل ما تبعت أي حاجة.', 'The price is calculated before you send anything.')], [t('ابعت على الواتساب', 'Send on WhatsApp'), t('الرسالة مكتوبة جاهزة. ابعتها ونكمل معاك الدفع والتنفيذ.', 'The message is written for you. Send it and we arrange payment and delivery.')]].map(([a, b], i) => (
             <li key={a} className="border-t-4 border-white/30 pt-4"><span className="font-display text-4xl font-bold">{i + 1}</span><h3 className="mt-1 text-xl">{a}</h3><p className="mt-1 text-[#d5e5ee]">{b}</p></li>
           ))}
         </ol>
@@ -67,13 +70,13 @@ export default function Home() {
       <div className="wrap grid gap-8 lg:grid-cols-[300px_1fr]">
         <h2 className="text-3xl">{t('أسئلة بتتكرر', 'Common questions')}</h2>
         <div className="divide-y divide-line border-y border-line">
-          {[[t('بدفع إزاي؟', 'How do I pay?'), t('مفيش دفع على الموقع. بعد ما تبعت الطلب بنتفق معاك على طريقة الدفع في الواتساب.', 'There is no payment on the site. Once you send the order, we arrange payment with you on WhatsApp.')], [t('هتحتاجوا كلمة سر حسابي؟', 'Do you need my password?'), t('لا. بنحتاج الرابط بس، والحساب يكون عام لحد ما الطلب يكتمل.', 'No. We only need the link, and the account must stay public until the order completes.')], [t('يعني إيه ضمان؟', 'What does refill mean?'), t('لو العدد نقص خلال مدة الضمان، ابعتلنا رقم الطلب ونعوضك.', 'If the count drops within the refill period, send us your order reference and we top it up.')], [t('ليه الأسعار مختلفة لنفس الخدمة؟', 'Why do prices differ for the same type?'), t('بسبب السرعة والجودة ومدة الضمان. الفرق مكتوب تحت كل اختيار.', 'Because of speed, quality and refill period. The difference is listed under each option.')]].map(([a, b]) => (
+          {[[t('بدفع إزاي؟', 'How do I pay?'), t('مفيش دفع على الموقع. بعد ما تبعت الطلب بنتفق معاك على طريقة الدفع في الواتساب.', 'There is no payment on the site. Once you send the order, we arrange payment with you on WhatsApp.')], [t('هتحتاجوا كلمة سر حسابي؟', 'Do you need my password?'), t('لا. بنحتاج الرابط بس، والحساب يكون عام لحد ما الطلب يكتمل.', 'No. We only need the link, and the account must stay public until the order completes.')], [t('أقدر أطلب أي عدد؟', 'Can I order any amount?'), t('آه. اكتب العدد اللي انت عايزه، والسعر بيتحسب على أساس سعر الـ 1000. أقل وأقصى عدد مكتوبين تحت الخانة.', 'Yes. Type the number you want and the total is worked out from the price per 1,000. The minimum and maximum are shown under the field.')]].map(([a, b]) => (
             <details key={a} className="group"><summary className="flex min-h-14 list-none items-center justify-between gap-4 py-3 text-lg font-semibold">{a}<ChevronDown className="size-5 flex-none transition-transform group-open:rotate-180" /></summary><p className="max-w-[65ch] pb-5 text-soft">{b}</p></details>
           ))}
         </div>
       </div>
     </section>
     <Footer />
-    <WhatsAppFloat hidden={params.has('s')} />
+    <WhatsAppFloat hidden={inDetails} />
   </>
 }

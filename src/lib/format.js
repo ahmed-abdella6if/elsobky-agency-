@@ -6,15 +6,14 @@ export const price = (v, t) => {
 // نفس تقريب قاعدة البيانات: قرشين
 export const totalOf = (s, qty) => Math.round(Number(s.price) * qty / 10) / 100
 
-export const refillText = (d, t) => d < 0 ? t('ضمان مدى الحياة', 'Lifetime refill') : d ? t(`ضمان ${d} ${d <= 10 && d > 2 ? 'أيام' : 'يوم'}`, `${d}-day refill`) : t('بدون ضمان', 'No refill')
-export function timeText(m, t) {
-  if (!m) return ''
-  if (m < 60) return t(`${m} دقيقة`, `${m} min`)
-  const h = Math.round(m / 60)
-  if (h < 48) return t(h === 1 ? 'ساعة' : h === 2 ? 'ساعتين' : `${h} ${h <= 10 ? 'ساعات' : 'ساعة'}`, `${h}h`)
-  const d = Math.round(h / 24)
-  return t(d === 2 ? 'يومين' : `${d} ${d <= 10 ? 'أيام' : 'يوم'}`, `${d} days`)
+// اسم الخدمة زي ما العميل بيشوفه: "متابعين مصريين"، أو "مشاهدات" بس لو الخدمة على اسم القسم
+export function serviceLabel(type, s, lang) {
+  if (lang === 'ar' || !type.name_en) return s.name_ar === type.name_ar || s.name_ar.startsWith(`${type.name_ar} `) ? s.name_ar : `${type.name_ar} ${s.name_ar}`
+  const n = s.name_en || s.name_ar
+  return n === type.name_en ? n : `${n} ${type.name_en.toLowerCase()}`
 }
+// نفس الاسم اللي قاعدة البيانات بتسجله مع الطلب
+export const orderName = (platform, type, s) => `${type.name_ar} ${platform.name_ar}${s.name_ar === type.name_ar ? '' : `: ${s.name_ar}`}`
 
 /** أي رقم مصري أو دولي يتحول لصيغة wa.me */
 export function waNumber(raw) {

@@ -6,7 +6,7 @@
 ## 1. Supabase
 
 1. اعمل مشروع جديد (المنطقة Frankfurt أقرب لمصر).
-2. **SQL Editor > New query**: الصق ملف `supabase/migrations/20261231000001_init.sql` كله ودوس Run.
+2. **SQL Editor > New query**: الصق ملفات `supabase/migrations/` بالترتيب، كل ملف لوحده، ودوس Run.
 3. **Authentication > Users > Add user**: اكتب إيميل المدير وكلمة سر قوية، وعلّم على **Auto Confirm User**.
 4. **SQL Editor**: افتح `supabase/make-admin.sql`، غيّر الإيميل لإيميل المدير، ودوس Run. لازم يرجّع صف واحد.
 5. **Authentication > Sign In / Providers**: اقفل **Allow new users to sign up**.
