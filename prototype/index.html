@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sobky SMM</title>
+<meta name="description" content="خدمات سوشيال ميديا: متابعين ولايكات ومشاهدات. اختار الخدمة واطلب على الواتساب.">
+<meta property="og:title" content="Sobky SMM">
+<meta property="og:description" content="اختار الخدمة واطلب على الواتساب.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0911;--panel:#15101c;--raised:#1f1828;--line:#33283f;--text:#f5f0f9;--muted:#b3a6c0;--accent:#9a24c6;--accent-h:#ad35da;--accent-t:#d98bf5;--soft:#2c1539;--ok:#4fd6a0;--warn:#f1bd59;--bad:#ff8b8b;--info:#7cbcff;
+--display:Alexandria,"Segoe UI",Tahoma,sans-serif;--body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;color-scheme:dark}
+[data-theme=light]{--bg:#f7f4f9;--panel:#fff;--raised:#f1ebf5;--line:#dccfe5;--text:#1e1328;--muted:#635570;--accent:#8a1cb4;--accent-h:#751599;--accent-t:#7d17a4;--soft:#f3e2fa;--ok:#0b7550;--warn:#8a5a00;--bad:#b92c2c;--info:#1a62ac;color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.7 var(--body);min-height:100vh}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--display);line-height:1.35;text-wrap:balance}
+h1{font-size:28px;font-weight:700}h2{font-size:clamp(24px,3.2vw,34px);font-weight:700}h3{font-size:17px;font-weight:700}
+a{color:var(--accent-t)}button,input,select,textarea{font:inherit;color:inherit}
+svg{width:20px;height:20px;flex:none}
+:focus-visible{outline:3px solid var(--accent-t);outline-offset:2px}
+h1:focus{outline:none}
+.wrap{max-width:1200px;margin:auto;padding-inline:20px}
+.muted{color:var(--muted)}.sm{font-size:14px}.num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;display:inline-block}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+.stack{display:grid;gap:16px}.stack>*{min-width:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 20px;border:1px solid transparent;border-radius:12px;background:var(--accent);color:#fff;font-weight:600;text-decoration:none;cursor:pointer;transition:background .15s}
+.btn:hover{background:var(--accent-h)}.btn.ghost{background:transparent;border-color:var(--line);color:var(--text)}.btn.ghost:hover{background:var(--raised)}
+.btn.small{min-height:44px;padding:4px 14px;font-size:14px}.btn.wide{width:100%}
+.icon{width:44px;height:44px;display:inline-grid;place-items:center;border:1px solid var(--line);background:none;border-radius:12px;cursor:pointer;flex:none}
+.icon:hover{background:var(--raised)}.icon[aria-pressed=true]{color:var(--warn)}.icon[aria-pressed=true] svg{fill:currentColor}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:70px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font:800 20px var(--display);direction:ltr}
+.logo i{width:36px;height:36px;border-radius:11px;background:var(--accent);display:grid;place-items:center;color:#fff}
+.nav{display:flex;gap:4px;margin-inline:auto}
+.nav a{color:var(--muted);text-decoration:none;font-weight:500;padding:9px 14px;border-radius:10px;display:flex;align-items:center;gap:10px}
+.nav a:hover{color:var(--text);background:var(--raised)}.nav a[aria-current]{background:var(--soft);color:var(--text)}
+.tools{display:flex;gap:8px;align-items:center}.burger{display:none}
+.wa{background:#0f7a40}.wa:hover{background:#0b6433}
+.float{position:fixed;inset-block-end:20px;inset-inline-end:20px;z-index:15;border-radius:999px;min-height:52px;box-shadow:0 6px 20px #0005}
+/* home */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding-block:64px 80px}
+.hero h1{font-size:clamp(34px,5vw,58px);font-weight:800;line-height:1.25}.hero h1 em{font-style:normal;color:var(--accent-t)}
+.hero .lead{font-size:18px;color:var(--muted);max-width:52ch;margin-block:18px 28px}
+.calc{border-color:var(--accent);padding:26px}
+.total{display:flex;justify-content:space-between;align-items:center;background:var(--soft);border-radius:14px;padding:14px 18px}
+.total b{font:800 27px var(--display)}
+.section{padding-block:72px;border-top:1px solid var(--line)}.section>.wrap>.muted{max-width:62ch;margin-top:10px}
+.plats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:32px}
+.plat{display:flex;gap:14px;align-items:center;padding:16px;border-radius:16px;border:1px solid var(--line);text-decoration:none;color:var(--text)}
+a.plat{background:var(--panel)}a.plat:hover{border-color:var(--accent-t)}.plat small{display:block;color:var(--muted)}
+.pi{width:42px;height:42px;border-radius:12px;display:inline-grid;place-items:center;color:#fff;flex:none}.pi.s{width:30px;height:30px;border-radius:9px}.pi.s svg{width:16px;height:16px}
+.split{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}.steps li{counter-increment:s;display:grid;grid-template-columns:52px 1fr;padding-block:20px;border-bottom:1px solid var(--line)}
+.steps li:first-child{padding-top:0}.steps li:last-child{border:0}.steps li:before{content:counter(s);font:800 30px var(--display);color:var(--accent-t);line-height:1.1}
+.pop{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}.pop>div{flex:1;min-width:0}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:18px 0;font-weight:600}details p,details .in{padding-bottom:20px;color:var(--muted);max-width:70ch}
+.foot{border-top:1px solid var(--line);padding-block:26px;font-size:14px;color:var(--muted)}
+/* forms */
+label.f{display:grid;gap:6px;font-size:14px;font-weight:600;min-width:0}
+input:not([type=checkbox]),select,textarea{width:100%;min-height:48px;padding:10px 14px;background:var(--raised);border:1px solid var(--line);border-radius:12px;font-weight:400;font-size:16px;min-width:0}
+select{text-overflow:ellipsis}textarea{min-height:130px;resize:vertical}input::placeholder,textarea::placeholder{color:var(--muted);opacity:.85}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}.check{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.err{color:var(--bad);font-size:14px;font-weight:600}.err:empty{display:none}
+.page{padding-block:36px 72px}.grid2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:0;font-size:15px}.facts dt{color:var(--muted)}.facts dd{margin:0;font-weight:600;text-align:end}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{display:inline-flex;gap:8px;align-items:center;min-height:44px;padding:6px 16px;border:1px solid var(--line);border-radius:12px;background:none;cursor:pointer;font-weight:500}
+.chip:hover{background:var(--raised)}.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.filters{display:grid;grid-template-columns:1fr 240px;gap:12px}
+table{width:100%;border-collapse:collapse}.tw{padding:0;overflow:hidden}
+@media(min-width:761px){td.full{min-width:210px}}
+th{font-size:13px;color:var(--muted);text-align:start;font-weight:600;padding:14px;white-space:nowrap}td{padding:14px;border-top:1px solid var(--line);vertical-align:middle}
+.cat td{background:var(--soft);font-weight:700}.cat .row{flex-wrap:nowrap}.name{font-weight:600}.tag{display:inline-block;font-size:13px;color:var(--muted);margin-inline-end:12px}.tag.ok{color:var(--ok)}
+.empty{padding:48px 20px;text-align:center;color:var(--muted)}
+code{direction:ltr;unicode-bidi:isolate;font-family:Consolas,monospace;overflow-wrap:anywhere}
+.preview{background:var(--raised);border-radius:12px;padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:20px;padding:26px;width:min(560px,calc(100vw - 32px));max-height:88vh}dialog::backdrop{background:#07040ac9}
+@media(max-width:980px){
+ .burger{display:inline-grid}.nav{display:none;position:absolute;inset-inline:0;top:70px;background:var(--panel);border-bottom:1px solid var(--line);padding:12px 20px;flex-direction:column}.nav.open{display:flex}.tools{margin-inline-start:auto}
+ .hero,.split,.grid2{grid-template-columns:minmax(0,1fr)}.hero{padding-block:40px 56px;gap:36px}.split{gap:28px}.plats{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+ .float{width:54px;height:54px;padding:0}.float span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.foot{padding-bottom:88px}
+ .two,.filters{grid-template-columns:minmax(0,1fr)}.section{padding-block:52px}
+ .panel{padding:18px}.tw{padding:0}thead{display:none}table,tbody,tr,td{display:block}
+ tr:not(.cat){padding:14px 16px;border-top:1px solid var(--line)}tr:not(.cat) td{border:0;padding:4px 0;display:flex;justify-content:space-between;gap:16px;align-items:center}
+ td[data-l]:before{content:attr(data-l);color:var(--muted);font-size:14px;flex:none}td.full{display:block!important}
+ .top .wrap{gap:10px}
+}
+@media(max-width:480px){.wrap{padding-inline:16px}.plat{padding:12px;gap:10px}.plat small{font-size:12px}.logo{font-size:17px}.logo i{width:32px;height:32px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top" id="top"></header>
+<main id="app"></main>
+<footer class="foot" id="foot"></footer>
+<dialog id="dlg"></dialog>
+<div id="float"></div>
+<script>
+/* ====== الإعدادات: غيّر الاسم والأسعار والخدمات من هنا ====== */
+const CONFIG={
+  brand:'Sobky SMM',
+  whatsapp:'201210332085', // رقم الواتساب بكود الدولة من غير + أو أصفار، مثال: 201001234567
+};
+const CATS=[
+ ['tiktok','متابعين تيك توك | سرعة عالية','TikTok followers | High speed'],
+ ['tiktok','لايكات تيك توك | أقل سعر','TikTok likes | Lowest price'],
+ ['facebook','مشاهدات فيديو فيسبوك','Facebook video views'],
+ ['telegram','أعضاء تليجرام | ثبات عالي','Telegram members | Stable'],
+ ['tiktok','تيك توك | تنفيذ سريع','TikTok | Fast completion'],
+ ['tiktok','باقات تفاعل تيك توك','TikTok engagement packages']];
+// id, category, ar, en, rate/1000 EGP, min, max, average minutes, refill days (-1 = lifetime), speed/day, cancel
+const S=[
+ [101,0,'متابعين تيك توك، حتى 500 ألف','TikTok followers, up to 500K',20,10,500000,162,0,'10K',0],
+ [102,0,'متابعين تيك توك، اقتصادي','TikTok followers, economy',23,10,100000,3775,0,'100K',1],
+ [103,0,'متابعين تيك توك، ضمان 10 أيام','TikTok followers, 10-day refill',25,10,100000,0,10,'100K',1],
+ [104,0,'متابعين تيك توك، ضمان 15 يوم','TikTok followers, 15-day refill',28,10,100000,0,15,'100K',1],
+ [105,0,'متابعين تيك توك، ضمان 30 يوم','TikTok followers, 30-day refill',30,10,100000,0,30,'100K',1],
+ [106,1,'لايكات تيك توك، بداية فورية','TikTok likes, instant start',8,50,500000,78,0,'10K',0],
+ [107,1,'لايكات تيك توك، جودة عالية','TikTok likes, high quality',9,10,5000,419,0,'30K',0],
+ [108,1,'لايكات تيك توك، ضمان 30 يوم','TikTok likes, 30-day refill',10,10,5000,70,30,'30K',0],
+ [109,1,'لايكات تيك توك، ضمان 60 يوم','TikTok likes, 60-day refill',13,10,5000,0,60,'30K',0],
+ [110,1,'لايكات تيك توك، ضمان 90 يوم','TikTok likes, 90-day refill',12,10,5000,0,90,'30K',0],
+ [111,1,'لايكات تيك توك، ضمان سنة','TikTok likes, 365-day refill',15,10,5000,0,365,'30K',0],
+ [112,1,'لايكات تيك توك، ضمان مدى الحياة','TikTok likes, lifetime refill',14,10,5000,2,-1,'30K',0],
+ [113,2,'مشاهدات فيديو فيسبوك، سرعة عالية','Facebook video views, high speed',2,100,5000000,113,0,'',0],
+ [114,3,'أعضاء تليجرام، ضمان 90 يوم','Telegram members, 90-day refill',6,10,1000000,24,90,'50K-100K',0],
+ [115,4,'متابعين تيك توك، جودة عالية','TikTok followers, high quality',25,30,1000000,94,0,'50K',1],
+ [116,4,'متابعين تيك توك، تنفيذ فوري','TikTok followers, instant completion',27,30,1000000,59,0,'',0],
+ [117,4,'متابعين تيك توك، كميات كبيرة','TikTok followers, bulk (bot accounts)',30,10,20000000,23,0,'30K',0],
+ [118,4,'مشاهدات تيك توك، سريعة جدًا','TikTok views, very fast',1,100,100000,93,0,'',1],
+ [119,4,'مشاهدات تيك توك، سرعة 10 مليون','TikTok views, 10M speed',1.5,100,100000,5133,0,'10M',0],
+ [120,5,'باقة تيك توك: مشاهدات ولايكات وتعليقات ومشاركات','TikTok package: views, likes, comments, shares',6,10000,1000000,1727,-1,'',0]
+].map(([id,c,ar,en,rate,min,max,avg,refill,speed,cancel])=>({id,c,ar,en,rate,min,max,avg,refill,speed,cancel,p:CATS[c][0]}));
+S[16].ar='متابعين تيك توك، كميات كبيرة (حسابات آلية)';
+/* ============================================================ */
+const P={tiktok:['TikTok','#000','<path d="M12.5 0h4c.1 1.5.6 3.1 1.7 4.2 1.1 1.1 2.7 1.6 4.2 1.8v4a11 11 0 0 1-5.8-1.9v8.7c-.1 1.4-.5 2.8-1.4 4A7.300 7.300 0 0 1 5.200 23C3.200 21.800 1.800 19.600 1.600 17.300v-1.500a7.500 7.500 0 0 1 8.700-6.700v4.500c-1-.3-2.200-.2-3 .4-.7.400-1.100 1-1.400 1.700-.2.500-.1 1.100-.1 1.600.2 1.600 1.800 3 3.500 2.900 1.100 0 2.200-.7 2.800-1.600.2-.3.400-.7.400-1.100z"/>'],
+facebook:['Facebook','#1666d8','<path d="M14 13.500h2.500l1-4H14v-2c0-1 0-2 2-2h1.500V2.140C17.200 2.100 15.900 2 14.600 2 11.900 2 10 3.700 10 6.700v2.800H7v4h3V22h4z"/>'],
+telegram:['Telegram','#1683b8','<path d="M9.780 18.650l.28-4.230 7.680-6.920c.34-.31-.07-.46-.52-.19L7.740 13.300 3.640 12c-.88-.25-.89-.86.2-1.300l15.970-6.160c.73-.33 1.430.18 1.150 1.300l-2.720 12.810c-.19.91-.74 1.130-1.500.71L12.600 16.300l-1.990 1.930c-.23.23-.42.42-.83.42z"/>'],
+instagram:['Instagram','#c62f72','<g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.300" cy="6.700" r="1.300"/>'],
+youtube:['YouTube','#d31818','<path fill-rule="evenodd" d="M21 5.400C19 5 12 5 12 5s-7 0-9 .4A3 3 0 0 0 1 7.500 31 31 0 0 0 .6 12 31 31 0 0 0 1 16.500a3 3 0 0 0 2 2.100c2 .4 9 .4 9 .4s7 0 9-.4a3 3 0 0 0 2-2.100 31 31 0 0 0 .4-4.500 31 31 0 0 0-.4-4.500 3 3 0 0 0-2-2.100zM9.800 15V9l5.600 3z"/>'],
+snapchat:['Snapchat','#f5e400','<path fill="#17130a" d="M12 2.500c-3 0-5 2.200-5 5v2.300l-1.600-.4c-.8 0-1.200 1-.4 1.500l1.700.9c-.5 1.900-1.900 3.300-3.700 3.900-.7.300-.5 1 .2 1.300l1.800.5.500 1.300c1.500-.3 2.600 0 3.600.8 1.900 1.500 3.900 1.500 5.800 0 1-.8 2.100-1.100 3.600-.8l.5-1.300 1.800-.5c.7-.3.900-1 .2-1.300-1.800-.6-3.200-2-3.700-3.900l1.700-.9c.8-.5.400-1.500-.4-1.500l-1.600.4V7.500c0-2.800-2-5-5-5z"/>'],
+x:['X','#000','<path d="M18.244 2.250h3.308l-7.227 8.260 8.502 11.240H16.170l-5.214-6.817L4.990 21.750H1.680l7.730-8.835L1.254 2.250H8.080l4.713 6.231zm-1.161 17.520h1.833L7.084 4.126H5.117z"/>'],
+spotify:['Spotify','#127d39','<g fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"><path d="M4 8c5.500-1.700 11.500-1 16 1.500M5 12.500c4.500-1.300 9.500-.8 13.500 1.500M6.500 16.800c3.500-1 7-.6 10.300 1.200"/></g>']};
+const I={bolt:'M13 2 4 14h7l-1 8 9-12h-7z',cart:'M3 4h2l2.500 11h10L20 7H6M9 20h.01M17 20h.01',list:'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',layers:'m12 3 9 5-9 5-9-5zM3 13l9 5 9-5',wallet:'M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l12-4v4M17 13h.01',grid:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',chat:'M4 5h16v11H9l-5 4z',users:'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 0 1 0 7M19 15c2 1 3 3 3 6',user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3-6 8-6s8 2 8 6',sun:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1 1M18 18l1 1M19 5l-1 1M6 18l-1 1',moon:'M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z',menu:'M4 7h16M4 12h16M4 17h16',star:'m12 3 2.700 5.700 6.300.9-4.500 4.400 1 6.200-5.500-3-5.500 3 1-6.200L3 9.600l6.300-.9z',x:'M6 6l12 12M18 6 6 18'};
+const ic=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${I[n]}"/></svg>`;
+const pi=(p,s='')=>`<span class="pi ${s}" style="background:${P[p][1]}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${P[p][2]}</svg></span>`;
+const KEY='smm-prototype-v3',blank=()=>({theme:'dark',lang:'ar',fav:[]});
+let D=blank();try{D={...D,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+const $=(q,r=document)=>r.querySelector(q),t=(a,e)=>D.lang==='ar'?a:e;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const n=v=>`<span class="num">${Number(v).toLocaleString('en-US')}</span>`;
+const moneyText=v=>v.toLocaleString('en-US',{minimumFractionDigits:Number.isInteger(v)?0:2,maximumFractionDigits:2})+' '+t('جنيه','EGP');
+const money=v=>`<bdi>${moneyText(v)}</bdi>`;
+const nm=s=>t(s.ar,s.en),cat=i=>t(CATS[i][1],CATS[i][2]),svc=id=>S.find(s=>s.id===+id);
+const avg=m=>!m?t('غير متاح بعد','Not available yet'):m<60?t(`${m} دقيقة`,`${m} min`):t(`${Math.floor(m/60)} ساعة${m%60?` و${m%60} دقيقة`:''}`,`${Math.floor(m/60)}h ${m%60}m`);
+const refill=s=>s.refill<0?t('ضمان مدى الحياة','Lifetime refill'):s.refill?t(`ضمان ${s.refill} يوم`,`${s.refill}-day refill`):t('بدون ضمان','No refill');
+const route=()=>{const [p,q]=(location.hash.slice(2)||'').split('?');return[p||'home',new URLSearchParams(q)]};
+const go=p=>{if(location.hash==='#/'+p)render();else location.hash='#/'+p};
+
+function shell(p){
+ document.documentElement.lang=D.lang;document.documentElement.dir=t('rtl','ltr');document.documentElement.dataset.theme=D.theme;
+ const links=[['home',t('الرئيسية','Home')],['services',t('الخدمات','Services')],['new',t('اطلب دلوقتي','Order now')],['terms',t('الشروط','Terms')]];
+ $('#top').innerHTML=`<div class="wrap"><a class="logo" href="#/" aria-label="${CONFIG.brand}"><i>${ic('bolt')}</i><span>${CONFIG.brand}</span></a>
+ <nav class="nav" id="nav" aria-label="${t('القائمة الرئيسية','Main menu')}">${links.map(([h,l])=>`<a href="#/${h}" ${p===h?'aria-current="page"':''}>${l}</a>`).join('')}</nav>
+ <div class="tools">
+ <button class="icon" data-act="lang" aria-label="${t('Switch to English','التبديل للعربية')}">${t('EN','ع')}</button>
+ <button class="icon" data-act="theme" aria-label="${t('تغيير المظهر','Toggle theme')}">${ic(D.theme==='dark'?'sun':'moon')}</button>
+ <button class="icon burger" data-act="menu" aria-expanded="false" aria-controls="nav" aria-label="${t('القائمة','Menu')}">${ic('menu')}</button></div></div>`;
+ $('#foot').innerHTML=`<div class="wrap row between"><span>${CONFIG.brand} · ${t('نموذج عرض، الأسعار للتجربة','Demo prototype, sample prices')}</span><a href="#/terms">${t('الشروط والسياسة','Terms & policy')}</a></div>`;
+ $('#float').innerHTML=p==='new'?'':`<a class="btn wa float" target="_blank" rel="noopener" href="${esc(waLink(t('أهلًا، عندي استفسار عن خدماتكم.','Hi, I have a question about your services.')))}">${ic('chat')}<span>${t('اسألنا على واتساب','Ask on WhatsApp')}</span></a>`;
+}
+const head=(h,s,x='')=>`<div class="row between"><div><h1 tabindex="-1">${h}</h1><p class="muted">${s}</p></div>${x}</div>`;
+const field=(l,h)=>`<label class="f">${l}${h}</label>`;
+const waLink=m=>`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(m)}`;
+
+const V={
+home(){return`<section class="wrap hero"><div><h1 tabindex="-1">${t('كبّر حساباتك <em>برسالة واتساب</em>','Grow your accounts <em>with one WhatsApp message</em>')}</h1>
+<p class="lead">${t('اختار الخدمة والكمية، وهنجهزلك رسالة بكل تفاصيل طلبك. ابعتها واحنا نكمل معاك، من غير تسجيل حساب.','Choose a service and quantity, and we prepare a message with your order details. Send it and we take it from there. No account needed.')}</p>
+<a class="btn" href="#/services">${t('شوف الخدمات والأسعار','See services and prices')}</a></div>
+<div class="panel calc stack" id="calc"><h2 style="font-size:22px">${t('احسب سعر طلبك','Price your order')}</h2>
+${field(t('الخدمة','Service'),`<select id="cs">${CATS.map((c,i)=>`<optgroup label="${cat(i)}">${S.filter(s=>s.c===i).map(s=>`<option value="${s.id}" ${s.id===106?'selected':''}>${nm(s)}</option>`).join('')}</optgroup>`).join('')}</select>`)}
+${field(t('الكمية','Quantity'),'<input id="cq" type="number" value="5000" inputmode="numeric">')}<p id="ci" class="sm muted"></p>
+<div class="total"><span>${t('الإجمالي','Total')}</span><b id="ct"></b></div><button class="btn wide" data-act="calcorder">${t('كمّل الطلب','Continue to order')}</button></div></section>
+<section class="section"><div class="wrap"><h2>${t('المنصات اللي بنخدمها','Platforms we cover')}</h2><p class="muted">${t('تيك توك وفيسبوك وتليجرام شغالين في العرض ده. باقي المنصات بتتضاف في النسخة الكاملة.','TikTok, Facebook and Telegram are live in this demo. The others are added in the full version.')}</p><div class="plats">${Object.keys(P).map(k=>{const c=S.filter(s=>s.p===k).length,b=pi(k)+`<span><strong>${P[k][0]}</strong><small>${c?t(c===1?'خدمة واحدة':c+' خدمة',c===1?'1 service':c+' services'):t('في النسخة الكاملة','Full version')}</small></span>`;return c?`<a class="plat" href="#/services?p=${k}">${b}</a>`:`<div class="plat">${b}</div>`}).join('')}</div></div></section>
+<section class="section"><div class="wrap split"><div><h2>${t('أول طلب في 3 خطوات','Your first order in 3 steps')}</h2></div><ol class="steps">${[[t('اختار الخدمة','Choose a service'),t('قارن السعر والسرعة والضمان، واقرا التفاصيل.','Compare price, speed and refill, and read the details.')],[t('حط الرابط والكمية','Add your link and quantity'),t('السعر بيتحسب قدامك على طول.','The price is calculated as you type.')],[t('ابعت على الواتساب','Send it on WhatsApp'),t('الرسالة بتتفتح جاهزة، دوس إرسال وهنرد عليك نتفق على الدفع والتنفيذ.','The message opens ready to go. Press send and we reply to arrange payment and delivery.')]].map(([a,b])=>`<li><div><h3>${a}</h3><p class="muted">${b}</p></div></li>`).join('')}</ol></div></section>
+<section class="section"><div class="wrap split"><div><h2>${t('أمثلة من الخدمات','Sample services')}</h2><p class="muted" style="margin-block:10px 20px">${t('السعر لكل 1000.','Prices are per 1,000.')}</p><a class="btn ghost" href="#/services">${t('شوف كل الخدمات','See all services')}</a></div><div>${[106,105,113,114].map(svc).map(s=>`<div class="pop">${pi(s.p)}<div><strong>${nm(s)}</strong><div class="sm muted">${refill(s)}</div></div><strong>${money(s.rate)}</strong><button class="btn ghost small" data-act="view" data-id="${s.id}">${t('التفاصيل','Details')}</button></div>`).join('')}</div></div></section>
+<section class="section"><div class="wrap split"><h2>${t('أسئلة متكررة','Common questions')}</h2><div>${[[t('إزاي أعمل أول طلب؟','How do I place my first order?'),t('اختار الخدمة، حط الرابط والكمية، ودوس "ابعت على الواتساب". الرسالة هتتفتح جاهزة وانت تبعتها.','Choose a service, add your link and quantity, then press Send on WhatsApp. The message opens ready for you to send.')],[t('ليه فيه أكتر من خدمة لنفس المنصة؟','Why are there several services per platform?'),t('الخدمات بتختلف في السعر والسرعة ومدة الضمان. قارن بينهم واختار الأنسب ليك.','They differ in price, speed and refill period. Compare them and pick what suits you.')],[t('يعني إيه ضمان؟','What does refill mean?'),t('لو العدد نقص خلال مدة الضمان، ابعتلنا على الواتساب ونعوضك.','If the count drops within the refill period, message us on WhatsApp for a top-up.')],[t('أدفع إزاي؟','How do I pay?'),t('مفيش دفع على الموقع. بعد ما تبعت الرسالة بنتفق معاك على طريقة الدفع في الواتساب.','There is no payment on the site. After you send the message, we arrange payment with you on WhatsApp.')]].map(([a,b])=>`<details><summary>${a}</summary><p>${b}</p></details>`).join('')}</div></div></section>`},
+
+services(q){const f=q.get('p')||'all',inner=`<div class="stack">${head(t('الخدمات','Services'),t('السعر لكل 1000. اقرا التفاصيل قبل ما تطلب.','Prices are per 1,000. Read the details before ordering.'),'')}
+<div class="chips" id="pf">${[['all',t('الكل','All')],['tiktok','TikTok'],['facebook','Facebook'],['telegram','Telegram'],['fav',t('المفضلة','Favorites')]].map(([k,l])=>`<button class="chip" data-act="pf" data-p="${k}" aria-pressed="${k===f}">${l}</button>`).join('')}</div>
+<div class="filters"><input id="sq" type="search" placeholder="${t('دوّر بالاسم أو رقم الخدمة','Search by name or service ID')}" aria-label="${t('بحث','Search')}"><select id="so" aria-label="${t('ترتيب','Sort')}"><option value="">${t('الترتيب الأساسي','Default order')}</option><option value="lo">${t('الأقل سعرًا','Lowest price')}</option><option value="hi">${t('الأعلى سعرًا','Highest price')}</option><option value="re">${t('خدمات بضمان فقط','With refill only')}</option></select></div><div class="panel tw" id="sl"></div></div>`;return `<div class="wrap page">${inner}</div>`},
+
+new(q){const s=svc(q.get('s'))||S[5];return `<div class="wrap page stack">${head(t('اطلب خدمتك','Place your order'),t('املا التفاصيل، وهنفتحلك الواتساب برسالة جاهزة.','Fill in the details and we open WhatsApp with a ready message.'))}<div class="grid2"><form id="order" class="panel stack" novalidate>
+${field(t('القسم','Category'),`<select id="oc">${CATS.map((c,i)=>`<option value="${i}" ${i===s.c?'selected':''}>${cat(i)}</option>`).join('')}</select>`)}
+${field(t('الخدمة','Service'),`<select id="os">${opts(s.c,s.id)}</select>`)}
+${field(t('الرابط','Link'),'<input id="ol" type="url" dir="ltr">')}
+${field(t('الكمية','Quantity'),`<input id="oq" type="number" inputmode="numeric" value="${q.get('q')?+q.get('q'):''}">`)}<p class="sm muted" id="olim"></p>
+<label class="check"><input type="checkbox" id="drip">${t('قسّم الطلب على دفعات','Drip-feed this order')}</label><div class="two" id="dripf" hidden>${field(t('عدد الدفعات','Runs'),'<input id="runs" type="number" value="2" min="2" max="100">')}${field(t('الفاصل بالدقايق','Interval (minutes)'),'<input id="intv" type="number" value="60" min="1">')}</div>
+<div class="total"><span>${t('الإجمالي','Total')}</span><b id="ot"></b></div><p class="err" role="alert"></p><button class="btn wa wide">${ic('chat')}${t('ابعت على الواتساب','Send on WhatsApp')}</button><p class="sm muted">${t('مفيش دفع هنا. هنتفق على الدفع معاك في الواتساب.','No payment here. We arrange it with you on WhatsApp.')}</p><div id="sent" role="status"></div></form><aside class="panel stack" id="oi"></aside></div></div>`},
+
+terms:()=>`<div class="wrap page"><div style="max-width:72ch" class="stack">${head(t('الشروط والسياسة','Terms & policy'),t('نص مبدئي للعرض، ولازم يتراجع قبل الإطلاق.','Draft text for the demo; it needs review before launch.'))}${[[t('الطلبات','Orders'),t('راجع الرابط والكمية قبل التأكيد. الحساب لازم يكون عام طول مدة التنفيذ، ومتطلبش نفس الرابط مرتين قبل ما الطلب الأول يكتمل.','Check the link and quantity before confirming. The account must stay public during delivery, and the same link should not be ordered twice before the first order completes.')],[t('مدة التنفيذ','Delivery time'),t('المدة المكتوبة متوسط تقديري وممكن تتغير حسب الضغط.','Listed times are average estimates and may change with demand.')],[t('الضمان والتعويض','Refills'),t('التعويض متاح للخدمات اللي مكتوب عليها ضمان، وخلال مدته بس.','Refills apply only to services marked with a refill period, and only within it.')],[t('الإلغاء والاسترداد','Cancellation and refunds'),t('الخدمات القابلة للإلغاء ممكن تتلغي قبل بدء التنفيذ. كلمنا على الواتساب، والمبلغ بيرجع بنفس طريقة الدفع المتفق عليها.','Cancelable services can be canceled before delivery starts. Message us on WhatsApp and the amount is returned the way it was paid.')],[t('الخصوصية','Privacy'),t('مش بنطلب كلمة سر حسابات السوشيال ميديا بتاعتك في أي خدمة.','No service requires the password to your social media accounts.')]].map(([a,b])=>`<div><h3>${a}</h3><p class="muted">${b}</p></div>`).join('')}</div></div>`
+};
+const opts=(c,id)=>S.filter(s=>s.c===+c).map(s=>`<option value="${s.id}" ${s.id===id?'selected':''}>${s.id} | ${nm(s)} | ${moneyText(s.rate)}</option>`).join('');
+
+function list(){const p=$('#pf [aria-pressed=true]').dataset.p,q=$('#sq').value.trim().toLowerCase(),o=$('#so').value;
+ let r=S.filter(s=>(p==='all'||(p==='fav'?D.fav.includes(s.id):s.p===p))&&(!q||(s.id+' '+s.ar+' '+s.en).toLowerCase().includes(q))&&(o!=='re'||s.refill));
+ const sorted=o==='lo'||o==='hi';if(sorted)r.sort((a,b)=>o==='lo'?a.rate-b.rate:b.rate-a.rate);let last=-1;
+ $('#sl').innerHTML=r.length?`<table><thead><tr>${['#',t('الخدمة','Service'),t('السعر / 1000','Rate / 1,000'),t('الأدنى','Min'),t('الأقصى','Max'),t('متوسط الوقت','Avg. time'),''].map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${r.map(s=>{let c='';if(!sorted&&s.c!==last){last=s.c;c=`<tr class="cat"><td colspan="7"><div class="row">${pi(s.p,'s')}${cat(s.c)}</div></td></tr>`}return c+`<tr><td data-l="${t('رقم','ID')}"><span class="num muted">${s.id}</span></td><td class="full"><div class="name">${nm(s)}</div><span class="tag ${s.refill?'ok':''}">${refill(s)}</span>${s.speed?`<span class="tag">${t('السرعة','Speed')} <span class="num">${s.speed}</span> ${t('في اليوم','per day')}</span>`:''}</td><td data-l="${t('السعر / 1000','Rate / 1,000')}"><strong>${money(s.rate)}</strong></td><td data-l="${t('الأدنى','Min')}">${n(s.min)}</td><td data-l="${t('الأقصى','Max')}">${n(s.max)}</td><td data-l="${t('متوسط الوقت','Avg. time')}" class="sm">${avg(s.avg)}</td><td><div class="row" style="flex-wrap:nowrap"><button class="icon" data-act="fav" data-id="${s.id}" aria-pressed="${D.fav.includes(s.id)}" aria-label="${t('المفضلة','Favorite')}: ${nm(s)}">${ic('star')}</button><button class="btn ghost small" data-act="view" data-id="${s.id}">${t('التفاصيل','Details')}</button></div></td></tr>`}).join('')}</tbody></table>`:`<p class="empty">${p==='fav'&&!q?t('لسه مضفتش خدمات للمفضلة. دوس على النجمة جنب أي خدمة.','No favorites yet. Use the star next to any service.'):t('مفيش خدمة بالمواصفات دي. جرّب كلمة تانية.','No matching services. Try another search.')}</p>`}
+
+function calc(){const s=svc($('#cs').value),q=+$('#cq').value||0,bad=q<s.min||q>s.max;$('#ct').innerHTML=bad?'-':money(s.rate*q/1000);$('#ci').innerHTML=`${t('من','From')} ${n(s.min)} ${t('لحد','to')} ${n(s.max)} · ${refill(s)}`;$('#ci').className='sm '+(bad?'err':'muted')}
+const facts=s=>`<dl class="facts"><dt>${t('السعر لكل 1000','Rate per 1,000')}</dt><dd>${money(s.rate)}</dd><dt>${t('الكمية','Quantity')}</dt><dd>${n(s.min)} ${t('إلى','to')} ${n(s.max)}</dd><dt>${t('متوسط الوقت','Average time')}</dt><dd>${avg(s.avg)}</dd><dt>${t('السرعة','Speed')}</dt><dd>${s.speed?`<span class="num">${s.speed}</span> ${t('في اليوم','per day')}`:t('حسب الضغط','Varies')}</dd><dt>${t('الضمان','Refill')}</dt><dd>${refill(s)}</dd><dt>${t('الإلغاء','Cancel')}</dt><dd>${s.cancel?t('متاح قبل التنفيذ','Before delivery starts'):t('غير متاح','Not available')}</dd></dl><p class="sm muted">${t('الحساب لازم يكون عام. متكررش الطلب على نفس الرابط قبل ما الأول يكتمل.','The account must be public. Do not reorder the same link before the first order completes.')}</p>`;
+const example=s=>s.p==='telegram'?'https://t.me/channel':s.p==='facebook'?'https://www.facebook.com/watch/?v=123':s.ar.startsWith('متابعين')?'https://www.tiktok.com/@name':'https://www.tiktok.com/@name/video/123';
+function orderInfo(){const s=svc($('#os').value);$('#oi').innerHTML=`<div class="row" style="flex-wrap:nowrap">${pi(s.p)}<h3>${nm(s)}</h3></div>${facts(s)}`;$('#ol').placeholder=example(s);$('#olim').innerHTML=`${t('الأدنى','Min')} ${n(s.min)} · ${t('الأقصى','Max')} ${n(s.max)}`;orderCost()}
+const runs=()=>$('#drip').checked?Math.max(1,Math.floor(+$('#runs').value||1)):1;
+function orderCost(){$('#ot').innerHTML=money(svc($('#os').value).rate*(Math.max(0,+$('#oq').value||0))*runs()/1000)}
+function check(s,link,q){let u;try{u=new URL(link)}catch(e){return t('اكتب رابط كامل يبدأ بـ https://','Enter a full link starting with https://')}
+ const h={tiktok:['tiktok.com'],facebook:['facebook.com','fb.watch'],telegram:['t.me','telegram.me']}[s.p];
+ if(!/^https?:$/.test(u.protocol)||!h.some(x=>u.hostname===x||u.hostname.endsWith('.'+x)))return t(`الرابط لازم يكون من ${P[s.p][0]}`,`The link must be from ${P[s.p][0]}`);
+ if(!Number.isInteger(q)||q<s.min||q>s.max)return t(`الكمية لازم تكون من ${s.min.toLocaleString('en-US')} لحد ${s.max.toLocaleString('en-US')}`,`Quantity must be between ${s.min.toLocaleString('en-US')} and ${s.max.toLocaleString('en-US')}`);return''}
+function message(s,link,q,r,iv){const L=[t('أهلًا، عايز أطلب الخدمة دي:','Hi, I would like to order this service:'),'',`${t('الخدمة','Service')}: ${nm(s)}`,`${t('رقم الخدمة','Service ID')}: ${s.id}`,`${t('المنصة','Platform')}: ${P[s.p][0]}`,`${t('الضمان','Refill')}: ${refill(s)}`,`${t('الرابط','Link')}: ${link}`,`${t('الكمية','Quantity')}: ${(q*r).toLocaleString('en-US')}`];
+ if(r>1)L.push(t(`التقسيم: ${r} دفعات، كل دفعة ${q.toLocaleString('en-US')}، والفاصل ${iv} دقيقة`,`Drip-feed: ${r} runs of ${q.toLocaleString('en-US')}, every ${iv} min`));
+ L.push(`${t('الإجمالي','Total')}: ${moneyText(s.rate*q*r/1000)}`);return L.join('\n')}
+function openDlg(h){$('#dlg').innerHTML=h;$('#dlg').showModal()}
+function rerender(){const ids=['cs','cq','oc','os','ol','oq','runs','intv','sq','so'],k={};ids.forEach(i=>{const e=$('#'+i);if(e)k[i]=e.value});const dr=$('#drip')?.checked,pf=$('#pf [aria-pressed=true]')?.dataset.p;render();
+ if(k.oc!=null)$('#os').innerHTML=opts(k.oc);ids.forEach(i=>{if(k[i]!=null&&$('#'+i))$('#'+i).value=k[i]});
+ if(k.cs)calc();if(k.os){$('#drip').checked=dr;$('#dripf').hidden=!dr;orderInfo()}if(pf){document.querySelectorAll('#pf .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.p===pf));list()}}
+
+function render(focus){let [p,q]=route();if(!V[p])p='home';
+ if($('#dlg').open)$('#dlg').close();shell(p);$('#app').innerHTML=V[p](q);
+ if(p==='home')calc();if(p==='services')list();if(p==='new')orderInfo();
+ const h=$('#app h1');document.title=(p==='home'?'':h.textContent+' | ')+CONFIG.brand;if(focus){scrollTo(0,0);h.focus({preventScroll:true})}}
+
+document.addEventListener('click',e=>{if(e.target===$('#dlg'))return $('#dlg').close();const b=e.target.closest('[data-act]');if(!b)return;const id=+b.dataset.id,A={
+ lang(){D.lang=t('en','ar');save();rerender()},theme(){D.theme=D.theme==='dark'?'light':'dark';save();shell(route()[0])},
+ menu(){b.setAttribute('aria-expanded',$('#nav').classList.toggle('open'))},close(){$('#dlg').close()},
+ fav(){D.fav=D.fav.includes(id)?D.fav.filter(x=>x!==id):[...D.fav,id];save();list();$(`[data-act=fav][data-id="${id}"]`)?.focus()},
+ pf(){document.querySelectorAll('#pf .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));list()},
+ view(){const s=svc(id);openDlg(`<div class="stack"><div class="row between" style="flex-wrap:nowrap;align-items:start"><h2 style="font-size:21px">${nm(s)}</h2><button class="icon" data-act="close" aria-label="${t('إغلاق','Close')}">${ic('x')}</button></div>${facts(s)}<p class="sm">${t('مثال للرابط:','Example link:')} <code>${example(s)}</code></p><a class="btn wide" href="#/new?s=${s.id}">${t('اطلب الخدمة','Order this service')}</a></div>`)},
+ calcorder(){go(`new?s=${$('#cs').value}&q=${+$('#cq').value||''}`)}
+ };A[b.dataset.act]?.()});
+document.addEventListener('input',e=>{const i=e.target.id;if(i==='cq'||i==='cs')calc();if(i==='sq'||i==='so')list();if(i==='oq'||i==='runs')orderCost();if(e.target.closest('#order'))$('#sent').innerHTML='';
+ if(i==='oc'){$('#os').innerHTML=opts(e.target.value);orderInfo()}if(i==='os')orderInfo();if(i==='drip'){$('#dripf').hidden=!e.target.checked;orderCost()}});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id!=='order')return;const err=m=>{$('.err',e.target).textContent=m};err('');
+ const s=svc($('#os').value),l=$('#ol').value.trim(),q=+$('#oq').value,r=runs(),iv=+$('#intv').value,m=check(s,l,q);if(m)return err(m);
+ if($('#drip').checked&&(r<2||r>100||!(iv>=1)))return err(t('الدفعات من 2 لـ 100، والفاصل دقيقة على الأقل','Use 2 to 100 runs and an interval of at least 1 minute'));
+ const text=message(s,l,q,r,iv),url=waLink(text);
+ $('#sent').innerHTML=`<div class="stack"><strong>${t('الرسالة جاهزة في الواتساب، دوس إرسال هناك.','Your message is ready in WhatsApp. Press send there.')}</strong><div class="preview">${esc(text)}</div><a target="_blank" rel="noopener" href="${esc(url)}">${t('الواتساب مفتحش؟ افتحه من هنا','WhatsApp did not open? Open it here')}</a></div>`;
+ window.open(url,'_blank','noopener')});
+addEventListener('hashchange',()=>render(true));render();
+</script>
+</body>
+</html>
