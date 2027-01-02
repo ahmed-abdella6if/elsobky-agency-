@@ -82,6 +82,7 @@ export function Intro({ onDone }) {
     const poly = (pts) => `polygon(${pts.map(([x, y]) => `${x.toFixed(2)}% ${y.toFixed(2)}%`).join(',')})`
     const under = line.map(([x, y]) => [x, y + 0.5 + r() * 1.1])
     return {
+      shade: poly([[0, 0], [100, 0], ...under.map(([x, y]) => [x, y + 0.9]).reverse()]),
       topLip: poly([[0, 0], [100, 0], ...[...under].reverse()]),
       top: poly([[0, 0], [100, 0], ...[...line].reverse()]),
       bottom: poly([[0, 100], [100, 100], ...[...under].reverse()]),
@@ -97,7 +98,7 @@ export function Intro({ onDone }) {
   return (
     <div className="intro" aria-hidden="true" onClick={onDone}>
       <div className="intro-half down"><div style={{ clipPath: cut.bottom }}>{sheet}</div></div>
-      <div className="intro-half up"><div className="intro-lip" style={{ clipPath: cut.topLip }} /><div style={{ clipPath: cut.top }}>{sheet}</div></div>
+      <div className="intro-half up"><div className="intro-shade" style={{ clipPath: cut.shade }} /><div className="intro-lip" style={{ clipPath: cut.topLip }} /><div style={{ clipPath: cut.top }}>{sheet}</div></div>
       {cut.bits.map((s, i) => <i key={i} style={s} />)}
     </div>
   )
@@ -112,18 +113,18 @@ const POSTER = (() => {
 })()
 
 const HERO_HOLE = 3
-const HERO_RIM = holeShape(HERO_HOLE).rim
 
-/** التنين طالع من الورق: راسه ومخلبه برة الخرم، وآخر جسمه مقصوص على حافة الخرم كأنه جوه */
+/** التنين طالع من الورق: راسه ومخلبه برة الخرم، وآخر جسمه بيغمق ويختفي جواه.
+ * القص والضل متخزنين جوه الصورة نفسها، لأن clip-path والفلاتر المتحركة بتطلع غلط على موبايلات كتير.
+ * لو HERO_HOLE اتغير لازم الصورة تتعمل من جديد. */
 export function HeroArt({ className = '' }) {
   return (
     <div className={`hero-art ${className}`} aria-hidden="true">
       <div className="poster"><div className="paper-tex bg-white" style={{ clipPath: POSTER }} /></div>
       <Hole seed={HERO_HOLE} className="poster-hole" />
-      <svg width="0" height="0" className="absolute"><clipPath id="hero-rim" clipPathUnits="objectBoundingBox"><path transform="scale(.005)" d={`${HERO_RIM}M-60 -80H270V112H-60ZM-60 100H92V260H-60Z`} /></clipPath></svg>
       <div className="dragon-window">
         <div className="layer-dragon"><div>
-          <img className="dragon" src="/art/dragon.webp" alt="" width="769" height="1000" fetchPriority="high" />
+          <img className="dragon" src="/art/dragon.webp" alt="" width="849" height="1080" fetchPriority="high" />
           <img className="flame" src="/art/flame.webp" alt="" width="420" height="255" />
         </div></div>
       </div>
