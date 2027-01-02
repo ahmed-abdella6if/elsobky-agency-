@@ -66,13 +66,15 @@ export function Hole({ seed = 1, inside = '#0d3349', flap = '#fff', className = 
   )
 }
 
-/** ورقة عليها اللوجو بتتقطع نصين. لأول زيارة بس، و ‎/?intro بيعيدها */
+/** ورقة عليها اللوجو بتتقطع نصين. مرة كل زيارة (كل تبويب جديد)، و ‎/?intro بيعيدها */
 const KEY = 'elsobky.intro'
 export function shouldIntro() {
   try {
     if (reduced()) return false
-    if (new URLSearchParams(location.search).has('intro')) return true
-    return !location.search && !location.hash && !localStorage.getItem(KEY)
+    const q = new URLSearchParams(location.search)
+    if (q.has('intro')) return true
+    // لينك رايح لخدمة أو قسم معين بيفتح على طول. إضافات إنستجرام وفيسبوك (fbclid, utm) مش بتمنعها
+    return !q.has('p') && !location.hash && !sessionStorage.getItem(KEY)
   } catch { return false }
 }
 export function Intro({ onDone }) {
@@ -92,7 +94,7 @@ export function Intro({ onDone }) {
     }
   }, [])
   useEffect(() => {
-    try { localStorage.setItem(KEY, '1') } catch { /* التخزين مقفول */ }
+    try { sessionStorage.setItem(KEY, '1') } catch { /* التخزين مقفول */ }
     const id = setTimeout(onDone, 1900)
     return () => clearTimeout(id)
   }, []) // eslint-disable-line
