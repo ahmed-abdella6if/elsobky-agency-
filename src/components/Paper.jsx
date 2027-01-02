@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { Mark } from './Icons'
+import { DRAGON, FLAME, VIEWBOX } from './logoPaths'
 
 // أرقام عشوائية ثابتة: نفس الـ seed بيطلع نفس القطع كل مرة
 const random = (seed) => () => {
@@ -76,17 +76,19 @@ export function shouldIntro() {
   } catch { return false }
 }
 export function Intro({ onDone }) {
-  const cut = useMemo(() => {
-    const line = tearLine(4, 100, 50, 5, 3.2).map(([x, y]) => [Math.min(x, 100), y])
+  // كل نص مرسوم بشكله الحقيقي جوه SVG شفاف. ممنوع clip-path على عنصر ليه خلفية هنا: Safari على الآيفون بيرسم الجزء المقصوص أسود وهو بيتحرك
+  const art = useMemo(() => {
+    const W = innerWidth, H = innerHeight, far = 400
     const r = random(9)
-    const poly = (pts) => `polygon(${pts.map(([x, y]) => `${x.toFixed(2)}% ${y.toFixed(2)}%`).join(',')})`
-    const under = line.map(([x, y]) => [x, y + 0.5 + r() * 1.1])
+    const line = tearLine(4, 100, 50, 5, 3.2).map(([x, y]) => [(x / 100) * W, (y / 100) * H])
+    const under = line.map(([x, y]) => [x, y + H * (0.005 + r() * 0.011)])
+    const half = (pts, edge) => `${path([[-far, pts[0][1]], ...pts, [W + far, pts[pts.length - 1][1]], [W + far, edge], [-far, edge]])}Z`
+    const h = Math.min(H * 0.34, 260)
+    const top = (H - h - 72) / 2
     return {
-      shade: poly([[0, 0], [100, 0], ...under.map(([x, y]) => [x, y + 0.9]).reverse()]),
-      topLip: poly([[0, 0], [100, 0], ...[...under].reverse()]),
-      top: poly([[0, 0], [100, 0], ...[...line].reverse()]),
-      bottom: poly([[0, 100], [100, 100], ...[...under].reverse()]),
-      bits: Array.from({ length: 16 }, (_, i) => ({ '--x': `${(r() - 0.5) * 220}px`, '--y': `${40 + r() * 260}px`, '--r': `${(r() - 0.5) * 900}deg`, insetInlineStart: `${3 + i * 6}%`, width: 6 + r() * 10, height: 5 + r() * 9, animationDelay: `${0.75 + r() * 0.25}s` })),
+      W, H, top, h,
+      shade: half(under.map(([x, y]) => [x, y + 7]), -far), lip: half(under, -far), up: half(line, -far), down: half(under, H + far),
+      bits: Array.from({ length: 16 }, (_, i) => ({ '--x': `${(r() - 0.5) * 220}px`, '--y': `${40 + r() * 260}px`, '--r': `${(r() - 0.5) * 900}deg`, insetInlineStart: `${3 + i * 6}%`, width: 6 + r() * 8, height: 4 + r() * 7, animationDelay: `${0.75 + r() * 0.25}s` })),
     }
   }, [])
   useEffect(() => {
@@ -94,12 +96,24 @@ export function Intro({ onDone }) {
     const id = setTimeout(onDone, 1900)
     return () => clearTimeout(id)
   }, []) // eslint-disable-line
-  const sheet = <div className="intro-sheet paper-tex"><Mark className="h-[min(34vh,260px)] w-auto text-ink" /><b dir="ltr">ELSOBKY<small>AGENCY</small></b></div>
+  const { W, H, top, h } = art
+  const sheet = (id, d) => <>
+    <defs>
+      <pattern id={`tex-${id}`} width="640" height="640" patternUnits="userSpaceOnUse"><image href="/paper.webp" width="640" height="640" /></pattern>
+      <clipPath id={`cut-${id}`}><path d={d} /></clipPath>
+    </defs>
+    <path d={d} fill="#eff2f4" /><path d={d} fill={`url(#tex-${id})`} />
+    <g clipPath={`url(#cut-${id})`}>
+      <svg x={(W - h) / 2} y={top} width={h} height={h} viewBox={VIEWBOX}><path fill="#2d2f30" fillRule="evenodd" d={DRAGON} /><path fill="#d9101f" d={FLAME} /></svg>
+      <text x={W / 2} y={top + h + 42} fontSize="34" fill="#2d2f30">ELSOBKY</text><text x={W / 2} y={top + h + 68} fontSize="18" fill="#d9101f">AGENCY</text>
+    </g>
+  </>
+  const box = { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'xMidYMid slice' }
   return (
-    <div className="intro" aria-hidden="true" onClick={onDone}>
-      <div className="intro-half down"><div style={{ clipPath: cut.bottom }}>{sheet}</div></div>
-      <div className="intro-half up"><div className="intro-shade" style={{ clipPath: cut.shade }} /><div className="intro-lip" style={{ clipPath: cut.topLip }} /><div style={{ clipPath: cut.top }}>{sheet}</div></div>
-      {cut.bits.map((s, i) => <i key={i} style={s} />)}
+    <div className="intro" aria-hidden="true" dir="ltr" onClick={onDone}>
+      <svg className="intro-half down" {...box}>{sheet('down', art.down)}</svg>
+      <svg className="intro-half up" {...box}><path d={art.shade} fill="#0b2838" opacity=".2" /><path d={art.lip} fill="#fff" />{sheet('up', art.up)}</svg>
+      {art.bits.map((s, i) => <i key={i} style={s} />)}
     </div>
   )
 }
