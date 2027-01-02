@@ -5,6 +5,7 @@ import { api } from '../lib/api'
 import { linkError, newRef, num, orderName, price, serviceLabel, totalOf, waLink } from '../lib/format'
 import { useStore } from '../lib/store'
 import { PlatformIcon, TypeIcon, WhatsApp } from './Icons'
+import { Hole, useCount } from './Paper'
 
 /** من غير متاهة: منصة، بعدها نوع، بعدها خدمة، بعدها التفاصيل. الاختيار محفوظ في اللينك فزرار الرجوع شغال. */
 export default function Picker({ tree }) {
@@ -54,7 +55,7 @@ export default function Picker({ tree }) {
           <div className="grid grid-cols-2 gap-3">
             {tree.map((p, i) => (
               <button key={p.id} onClick={() => pick({ p: p.id })} className="pick flex-col !items-start !p-4 sm:flex-row sm:!items-center lg:!py-9">
-                <PlatformIcon platform={p} live order={i} size="size-16 rounded-[20px]" icon="size-9" />
+                <span className="popped"><Hole seed={60 + i} flap="#f4f8fa" /><PlatformIcon platform={p} live order={i} size="size-16 rounded-[20px]" icon="size-9" /></span>
                 <span className="min-w-0"><strong className="block text-lg leading-snug">{tr(p, 'name')}</strong><span className="hint line-clamp-2">{p.types.map((x) => tr(x, 'name')).join(t('، ', ', '))}</span></span>
               </button>
             ))}
@@ -138,6 +139,7 @@ function Details({ platform, type, service: s, back }) {
   // رقم مرجعي ثابت طول ما الطلب نفسه متغيرش، فالضغط مرتين مش بيسجل طلبين
   const ref = useMemo(() => newRef(), [s.id, url, q]) // eslint-disable-line
   const total = badQty ? null : totalOf(s, q)
+  const shown = useCount(total)
   const name = serviceLabel(type, s, lang)
   const text = [
     tr(data.settings, 'message_intro'), '',
@@ -189,7 +191,7 @@ function Details({ platform, type, service: s, back }) {
         <p id="o-qty-m" className={showQty ? 'err mt-1' : 'hint mt-1'}>{showQty ? badQty : t(`أي عدد من ${num(s.min_qty)} لحد ${num(s.max_qty)}`, `Any number from ${num(s.min_qty)} to ${num(s.max_qty)}`)}</p>
       </div>
 
-      <div className="mt-5 flex items-center justify-between rounded-xl bg-brand-mist px-4 py-3"><span className="font-medium">{t('الإجمالي', 'Total')}</span><b className="font-display text-3xl leading-tight" aria-live="polite">{total === null ? '-' : price(total, t)}</b></div>
+      <div className="mt-5 flex items-center justify-between rounded-xl bg-brand-mist px-4 py-3"><span className="font-medium">{t('الإجمالي', 'Total')}</span><b className="font-display text-3xl leading-tight tabular-nums"><span aria-hidden="true">{total === null || shown === null ? '-' : price(shown, t)}</span><span className="sr-only" aria-live="polite">{total === null ? '' : price(total, t)}</span></b></div>
       <a href={waLink(data.settings.whatsapp_number, text)} target="_blank" rel="noopener" onClick={send} className="btn btn-wa mt-3 !min-h-13 w-full text-lg"><WhatsApp className="size-6" />{t('ابعت الطلب على الواتساب', 'Send order on WhatsApp')}</a>
       <p className="hint mt-2 text-center">{t('مفيش دفع على الموقع. هنتفق على الدفع في الواتساب.', 'No payment on this site. We arrange it on WhatsApp.')}</p>
       {sent && <p role="status" className="mt-3 rounded-xl bg-[#e2f3e9] px-4 py-3 font-medium text-[#0a5229]">{t('الرسالة اتفتحت في الواتساب. دوس إرسال هناك عشان الطلب يوصلنا.', 'Your message is open in WhatsApp. Press send there so we receive it.')}</p>}

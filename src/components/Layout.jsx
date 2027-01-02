@@ -4,6 +4,7 @@ import { waLink } from '../lib/format'
 import { useStore } from '../lib/store'
 import { settings as fallback } from '../data/seed'
 import { Brand, Logo, WhatsApp } from './Icons'
+import { TornEdge } from './Paper'
 
 export function useContact() {
   const { data, t } = useStore()
@@ -33,7 +34,8 @@ export function Footer() {
   const social = [['instagram', 'Instagram', s.instagram_url], ['tiktok', 'TikTok', s.tiktok_url], ['facebook', 'Facebook', s.facebook_url]].filter((x) => x[2])
   const line = 'flex min-h-11 items-center gap-3 rounded-lg font-medium hover:underline'
   return (
-    <footer id="contact" className="bg-ink text-white">
+    <footer id="contact" className="paper-tex relative mt-11 bg-ink text-white">
+      <TornEdge color="var(--color-ink)" seed={51} />
       <div className="wrap grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <h2 className="text-3xl">{t('محتار تختار إيه؟ اسألنا', 'Not sure what to pick? Ask us')}</h2>

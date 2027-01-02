@@ -55,9 +55,42 @@
   .pick:hover .app-ico { transform: rotate(-7deg) scale(1.1); } .pick:hover .app-ico .glyph { transform: scale(1.12) rotate(7deg); }
   .pick:hover .app-ico::after { animation: ico-shine-once .7s ease-out; }
   .pick:active .app-ico { transform: scale(.92); }
+  .popped { position: relative; display: grid; place-items: center; flex: none; width: 92px; height: 92px; margin: -4px; } .popped .hole { position: absolute; inset: -6%; width: 112%; transition: rotate .4s, scale .4s; } .popped .app-ico { z-index: 1; }
+  .pick:hover .popped .hole { rotate: 14deg; scale: 1.06; }
   .link { color: var(--color-brand-deep); text-decoration: underline; text-underline-offset: 3px; }
   .step-in { animation: step-in .25s ease-out; }
-  .hero { background: linear-gradient(200deg, #3692c0, #1f6c94 55%, #1b5a7d); position: relative; overflow: clip; }
+  .hero { background: url(/paper.webp) 0 0 / 640px, linear-gradient(200deg, #3692c0, #1f6c94 55%, #1b5a7d); background-blend-mode: soft-light, normal; position: relative; overflow: clip; }
+
+  /* ===== الورق المقطوع ===== */
+  .paper-tex { background-image: url(/paper.webp); background-size: 640px; background-blend-mode: soft-light; }
+  .torn { position: absolute; inset-inline: 0; bottom: calc(100% - 1px); width: 100%; height: 44px; pointer-events: none; filter: drop-shadow(0 -4px 5px #0b28383d); clip-path: inset(-20px 0 0); }
+  .hole { overflow: visible; } .hole-flaps { filter: drop-shadow(0 3px 3px #0b283866); }
+
+  .hero-art { position: relative; aspect-ratio: 1 / 1.04; }
+  .poster { position: absolute; inset: 0 1%; rotate: -3deg; filter: drop-shadow(0 12px 12px #0b283880); translate: calc(var(--mx, 0) * -8px) calc(var(--my, 0) * -6px); }
+  .poster > div { position: absolute; inset: 0; }
+  .poster-hole { position: absolute; inset: -1% -2%; width: 104%; translate: calc(var(--mx, 0) * -8px) calc(var(--my, 0) * -6px); animation: punch .55s calc(var(--d, 0s) + .15s) cubic-bezier(.2, 1.5, .4, 1) both; }
+  .dragon-window { position: absolute; inset: -1% auto auto -2%; width: 104%; aspect-ratio: 1; clip-path: url(#hero-rim); }
+  .layer-dragon { position: absolute; left: 7%; top: -13%; width: 77%; translate: calc(var(--mx, 0) * 18px) calc(var(--my, 0) * 12px + var(--sy, 0) * -.03px); transform-origin: 65% 90%; animation: burst .7s calc(var(--d, 0s) + .35s) cubic-bezier(.2, 1.3, .4, 1) both; }
+  .layer-dragon > div { transform-origin: 65% 95%; animation: breathe 5s ease-in-out infinite; }
+  .dragon { width: 100%; height: auto; filter: drop-shadow(0 8px 8px #03121c80); }
+  .flame { position: absolute; right: 70%; top: 24%; width: 46%; height: auto; rotate: -16deg; transform-origin: 100% 54%; animation: flame-in .45s calc(var(--d, 0s) + .95s) ease-out both, flicker 1.1s calc(var(--d, 0s) + 1.4s) ease-in-out infinite; }
+  [dir='ltr'] .hero-art { transform: scaleX(-1); }
+  .claw { position: absolute; z-index: 1; top: -54px; width: 74px; height: auto; pointer-events: none; filter: drop-shadow(0 6px 5px #03121c59); animation: grab .45s calc(var(--d, 0s) + .7s) cubic-bezier(.2, 1.3, .4, 1) both; }
+  .claw.start { left: 7%; } .claw.end { right: 7%; transform: scaleX(-1); }
+  @media (min-width: 1024px) { .claw { top: -66px; width: 92px; } }
+  .word { display: inline-block; animation: word .5s calc(var(--d, 0s) + var(--i) * .1s) cubic-bezier(.2, 1.3, .4, 1) both; }
+
+  .rv { transition: opacity .55s var(--rv, 0ms), transform .55s var(--rv, 0ms) cubic-bezier(.2, .9, .3, 1); }
+  .rv-wait { opacity: 0; transform: translateY(26px); }
+
+  .intro { position: fixed; inset: 0; z-index: 60; overflow: hidden; }
+  .intro-half { position: absolute; inset: 0; filter: drop-shadow(0 0 14px #0b283899); }
+  .intro-half > div { position: absolute; inset: 0; } .intro-lip { background: #fff; }
+  .intro-half.up { animation: tear-up .95s .75s cubic-bezier(.6, 0, .3, 1) both; } .intro-half.down { animation: tear-down .95s .75s cubic-bezier(.6, 0, .3, 1) both; }
+  .intro-sheet { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; background-color: var(--color-paper); }
+  .intro-sheet b { font: 800 34px/1 var(--font-display); text-align: center; } .intro-sheet small { display: block; margin-top: 6px; font-size: 18px; color: var(--color-flame); }
+  .intro > i { position: absolute; top: 50%; background: #fff; clip-path: polygon(10% 0, 100% 20%, 80% 100%, 0 70%); animation: bit .9s ease-in both; }
   .hero-tex { position: absolute; inset-block: 0; width: 446px; background-size: cover; pointer-events: none; }
   .hero-tex.l { left: 0; background-image: url(/paper-left.webp); mask-image: linear-gradient(90deg, #000 55%, transparent); }
   .hero-tex.r { right: 0; background-image: url(/paper-right.webp); mask-image: linear-gradient(270deg, #000 55%, transparent); }
@@ -68,4 +101,14 @@
 @keyframes ico-hop { 0%, 16%, 100% { translate: 0 0; scale: 1; rotate: 0deg; } 4% { translate: 0 -6px; scale: 1.06; rotate: -5deg; } 8% { translate: 0 0; scale: 1.06 .94; rotate: 3deg; } 12% { translate: 0 -2px; scale: 1; rotate: 0deg; } }
 @keyframes ico-shine { 0% { transform: translateX(-160%) rotate(18deg); } 18%, 100% { transform: translateX(330%) rotate(18deg); } }
 @keyframes ico-shine-once { from { transform: translateX(-160%) rotate(18deg); } to { transform: translateX(330%) rotate(18deg); } }
+@keyframes punch { from { opacity: 0; scale: .2; rotate: -25deg; } }
+@keyframes grab { from { opacity: 0; translate: 0 -45%; } }
+@keyframes flame-in { from { opacity: 0; transform: scale(.1); } }
+@keyframes burst { from { opacity: 0; scale: .45; translate: 12% 20%; } }
+@keyframes breathe { 50% { transform: translateY(-1.6%) rotate(.8deg); } }
+@keyframes flicker { 0%, 100% { transform: none; } 30% { transform: scale(1.06, .94) skewX(-3deg); } 65% { transform: scale(.95, 1.08) skewX(4deg); } }
+@keyframes word { from { opacity: 0; transform: translateY(-.45em) rotate(-5deg) scale(1.15); } }
+@keyframes tear-up { 12% { transform: translateY(-1.5%) rotate(-.5deg); } to { transform: translateY(-75%) rotate(-5deg); } }
+@keyframes tear-down { 12% { transform: translateY(1.5%) rotate(.3deg); } to { transform: translateY(75%) rotate(4deg); } }
+@keyframes bit { from { opacity: 0; } 15% { opacity: 1; } to { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)); } }
 @keyframes step-in { from { opacity: 0; transform: translateY(8px); } }
